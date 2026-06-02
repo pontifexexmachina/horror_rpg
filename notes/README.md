@@ -28,4 +28,6 @@ Current agent-generated design notes worth revisiting:
 - `agent_generated/design/agent_driven_workflow.md` for the new author-as-creative-director, agents-as-production-leads workflow
 - `agent_generated/design/v0_2_first_pass_report.md` for the first agent-driven manuscript pass and benchmark snapshot
 - `agent_generated/adrs/0001-clean-rules-manuscript.md` for the policy that rules files should not include internal design commentary
+- `agent_generated/adrs/0002-vanilla-first-design.md` for the policy that baseline play must work before exception-heavy options expand
 - `agent_generated/plans/v0_2_open_design_calls.md` for current v0.2 design questions outside the manuscript
+- `agent_generated/plans/vanilla_scope.md` for the first-pass definition of what belongs in vanilla Dead By Dawn
