@@ -6,6 +6,7 @@ from dataclasses import asdict, is_dataclass
 from pathlib import Path
 from typing import Any
 
+from dead_by_dawn_sim.derive import derive_rules_compendium
 from dead_by_dawn_sim.experiments import ExperimentRunner
 from dead_by_dawn_sim.rules import count_ruleset_entities, load_ruleset
 from dead_by_dawn_sim.runner import EncounterRunner
@@ -35,6 +36,10 @@ def _parser() -> argparse.ArgumentParser:
     session_benchmark_parser.add_argument("--runs", type=int, required=True)
     session_benchmark_parser.add_argument("--seed", type=int, default=0)
     session_benchmark_parser.add_argument("--output")
+    derive_parser = subparsers.add_parser("derive")
+    derive_parser.add_argument(
+        "--output", default="manuscript/rules_compendium.qmd",
+    )
     return parser
 
 
@@ -130,5 +135,12 @@ def main(argv: list[str] | None = None) -> int:
             },
             args.output,
         )
+        return 0
+    if args.command == "derive":
+        markdown = derive_rules_compendium(ruleset)
+        output_path = Path(args.output)
+        output_path.parent.mkdir(parents=True, exist_ok=True)
+        output_path.write_text(markdown, encoding="utf-8")
+        print(f"Wrote {output_path}")
         return 0
     raise ValueError(f"Unsupported command {args.command}")
